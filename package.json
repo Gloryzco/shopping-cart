@@ -1,0 +1,30 @@
+{
+  "name": "shopping-cart",
+  "version": "1.0.0",
+  "description": "A shopping cart that lets users add products and calculates the total price including sales tax",
+  "keywords": [
+    "shopping",
+    "cart"
+  ],
+  "homepage": "https://github.com/Gloryzco/shopping-cart#readme",
+  "bugs": {
+    "url": "https://github.com/Gloryzco/shopping-cart/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gloryzco/shopping-cart.git"
+  },
+  "license": "ISC",
+  "author": "Glory",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm test"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.5",
+    "typescript": "^5.9.3"
+  }
+}
