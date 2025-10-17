@@ -15,3 +15,19 @@ describe('Shopping Cart - Step 1', () => {
     expect(cart.getTotal()).toBe(199.95);
   });
 });
+
+describe("Shopping Cart - Step 2", () => {
+  it("should merge quantities when adding more of the same product", () => {
+    const cart = new ShoppingCart();
+    const doveSoap = new Product("Dove Soap", 39.99);
+
+    cart.addProduct(doveSoap, 5);
+    cart.addProduct(doveSoap, 3);
+
+    expect(cart.getItems().length).toBe(1);
+    expect(cart.getItems()[0].product.name).toBe("Dove Soap");
+    expect(cart.getItems()[0].quantity).toBe(8);
+    expect(cart.getTotal()).toBe(319.92);
+  });
+});
+
