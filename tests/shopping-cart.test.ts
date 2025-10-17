@@ -31,3 +31,22 @@ describe("Shopping Cart - Step 2", () => {
   });
 });
 
+describe("Shopping Cart - Step 3", () => {
+  it("should calculate total sales tax and total price for multiple products", () => {
+    const cart = new ShoppingCart(0.125);
+    const doveSoap = new Product("Dove Soap", 39.99);
+    const axeDeo = new Product("Axe Deo", 99.99);
+
+    cart.addProduct(doveSoap, 2);
+    cart.addProduct(axeDeo, 2);
+
+    const items = cart.getItems();
+    expect(items.find(i => i.product.name === "Dove Soap")?.quantity).toBe(2);
+    expect(items.find(i => i.product.name === "Axe Deo")?.quantity).toBe(2);
+
+    expect(cart.getSalesTax()).toBe(35.00);
+    expect(cart.getTotal()).toBe(314.96);
+  });
+});
+
+
