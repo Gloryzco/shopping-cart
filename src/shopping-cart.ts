@@ -7,6 +7,11 @@ interface CartItem {
 
 export class ShoppingCart {
   private items: CartItem[] = [];
+  private taxRate: number;
+
+  constructor(taxRate: number = 0) {
+    this.taxRate = taxRate;
+  }
 
   addProduct(product: Product, quantity: number): void {
     const existingItem = this.items.find(
@@ -24,12 +29,21 @@ export class ShoppingCart {
     return this.items;
   }
 
-  getTotal(): number {
-    const total = this.items.reduce(
-      (sum, item) => sum + item.product.price * item.quantity,
+  getSalesTax(): number {
+    const subtotalCents = this.items.reduce(
+      (sum, item) => sum + Math.round(item.product.price * 100) * item.quantity,
       0
     );
-
-    return Math.round(total * 100) / 100;
+    const taxCents = Math.round(subtotalCents * this.taxRate);
+    return taxCents / 100;
+  }
+  
+  getTotal(): number {
+    const subtotalCents = this.items.reduce(
+      (sum, item) => sum + Math.round(item.product.price * 100) * item.quantity,
+      0
+    );
+    const totalCents = Math.round(subtotalCents * (1 + this.taxRate));
+    return totalCents / 100;
   }
 }
