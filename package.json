@@ -19,7 +19,9 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "npm test"
+    "test": "jest",
+    "test:watch": "jest --watchAll",
+    "build": "tsc"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
